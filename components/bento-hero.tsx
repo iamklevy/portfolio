@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import { archive, getProject, projects } from "@/content/projects";
 import { marquee } from "@/content/skills";
 import { GitHubIcon, LinkedInIcon } from "./icons";
-import { LocalTime } from "./local-time";
 import { ProjectCover } from "./project-cover";
 
 export function BentoHero() {
@@ -83,7 +82,7 @@ export function BentoHero() {
         href={profile.links.linkedin}
         target="_blank"
         rel="noreferrer"
-        className="tile tile-link rise group flex flex-col justify-between !border-transparent !bg-[#0a66c2] p-6 text-white max-lg:aspect-square"
+        className="tile tile-link rise group flex flex-col justify-between !border-transparent !bg-[#0a66c2] p-6 text-white max-lg:col-span-2"
         style={{ "--i": 3 } as React.CSSProperties}
       >
         <div className="flex items-start justify-between">
@@ -117,24 +116,8 @@ export function BentoHero() {
         </div>
       </Link>
 
-      {/* Location & time */}
-      <div className="tile rise dot-grid flex flex-col justify-between p-6" style={{ "--i": 5 } as React.CSSProperties}>
-        <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent">
-          <MapPin className="size-5" />
-        </span>
-        <div>
-          <p className="text-[13px] text-muted">{profile.location}</p>
-          <p className="text-2xl font-medium tracking-tight">
-            <LocalTime timeZone={profile.timeZone} />
-          </p>
-        </div>
-      </div>
-
-      {/* Résumé */}
-      <ResumeTile />
-
       {/* Stack marquee */}
-      <div className="tile rise col-span-2 flex flex-col justify-between gap-6 py-6 max-lg:order-2" style={{ "--i": 7 } as React.CSSProperties}>
+      <div className="tile rise col-span-2 flex flex-col justify-between gap-6 py-6 max-lg:order-2 lg:row-span-2" style={{ "--i": 5 } as React.CSSProperties}>
         <div className="flex items-center justify-between px-6">
           <p className="text-lg font-medium tracking-tight">Toolbox</p>
           <Link href="#stack" className="text-[13px] text-muted transition hover:text-fg">
@@ -142,11 +125,11 @@ export function BentoHero() {
           </Link>
         </div>
         <div className="marquee-mask flex flex-col gap-2.5 overflow-hidden">
-          {[marquee, [...marquee].reverse()].map((row, r) => (
-            <div key={r} className="flex">
+          {[marquee, [...marquee].reverse(), rotate(marquee), rotate([...marquee].reverse())].map((row, r) => (
+            <div key={r} className={r > 1 ? "flex max-lg:hidden" : "flex"}>
               <ul
                 className="marquee flex shrink-0 gap-2.5 pr-2.5"
-                style={r ? { animationDirection: "reverse", animationDuration: "38s" } : undefined}
+                style={r % 2 ? { animationDirection: "reverse", animationDuration: "38s" } : r ? { animationDuration: "44s" } : undefined}
               >
                 {[...row, ...row].map((item, i) => (
                   <li
@@ -165,30 +148,8 @@ export function BentoHero() {
   );
 }
 
-function ResumeTile() {
-  const style = { "--i": 6 } as React.CSSProperties;
-  const body = (
-    <>
-      <div className="flex items-start justify-between">
-        <span className="grid size-10 place-items-center rounded-full bg-tile-2 text-fg">
-          <FileText className="size-5" />
-        </span>
-        {profile.resumeUrl && <ArrowDown className="size-5 text-muted transition group-hover:translate-y-0.5 group-hover:text-fg" />}
-      </div>
-      <div>
-        <p className="text-lg font-medium tracking-tight">Résumé</p>
-        <p className="text-[13px] text-muted">{profile.resumeUrl ? "Download PDF" : "Fresh copy coming soon"}</p>
-      </div>
-    </>
-  );
-
-  return profile.resumeUrl ? (
-    <a href={profile.resumeUrl} download className="tile tile-link rise group flex flex-col justify-between p-6 max-lg:order-2 max-lg:col-span-2" style={style}>
-      {body}
-    </a>
-  ) : (
-    <div className="tile rise flex flex-col justify-between max-lg:order-2 max-lg:col-span-2 !border-dashed !border-line-strong p-6 !shadow-none" style={style}>
-      {body}
-    </div>
-  );
+// Start a row partway through so stacked marquee rows don't line up.
+function rotate<T>(items: T[]) {
+  const k = Math.floor(items.length / 2);
+  return [...items.slice(k), ...items.slice(0, k)];
 }

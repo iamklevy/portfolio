@@ -159,15 +159,6 @@ export default function Home() {
             >
               <GitHubIcon className="size-4" /> GitHub
             </a>
-            {profile.resumeUrl && (
-              <a
-                href={profile.resumeUrl}
-                download
-                className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-tile px-5 py-3 text-[14px] font-medium transition hover:bg-line"
-              >
-                Download résumé
-              </a>
-            )}
           </div>
         </div>
       </section>
