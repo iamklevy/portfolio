@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { Spotlight } from "@/components/spotlight";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
@@ -51,7 +50,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
-        <Spotlight />
         <Header />
         <main className="mx-auto w-full max-w-6xl px-4 sm:px-6">{children}</main>
         <Footer />

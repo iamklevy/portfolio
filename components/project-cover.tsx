@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Category, Project } from "@/content/projects";
+import { LiveProjectImage } from "./live-project-image";
 
-/** A screenshot when the project has one, otherwise generated art tinted by the project's hue. */
 export function ProjectCover({
   project,
   className = "",
@@ -13,25 +13,31 @@ export function ProjectCover({
   priority?: boolean;
   sizes?: string;
 }) {
-  if (project.image) {
-    return (
-      <div className={`relative overflow-hidden bg-tile-2 ${className}`}>
-        <Image
-          src={project.image}
-          alt={`${project.title} screenshot`}
-          fill
-          priority={priority}
-          sizes={sizes}
-          className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.03]"
-        />
-      </div>
-    );
-  }
+  const alt = `${project.title} preview`;
+  const imageProps = {
+    sizes,
+    preload: priority,
+    className: "object-cover object-top transition duration-700 ease-out group-hover:scale-[1.03]",
+  };
+  const fallback = project.image
+    ? <Image {...imageProps} alt={alt} src={project.image} fill />
+    : <ProjectCoverArt project={project} />;
+  const previewSrc = `/project-previews/${encodeURIComponent(project.slug)}`;
 
+  return (
+    <div className={`relative overflow-hidden bg-tile-2 ${className}`}>
+      {project.live || project.demo
+        ? <LiveProjectImage key={previewSrc} {...imageProps} alt={alt} src={previewSrc} fallback={fallback} />
+        : fallback}
+    </div>
+  );
+}
+
+function ProjectCoverArt({ project }: { project: Project }) {
   const h = project.hue;
   return (
     <div
-      className={`relative overflow-hidden ${className}`}
+      className="absolute inset-0 overflow-hidden"
       style={{
         background: `radial-gradient(120% 90% at 15% 0%, oklch(0.78 0.13 ${h}) 0%, transparent 55%),
           radial-gradient(90% 90% at 100% 100%, oklch(0.58 0.17 ${h + 35}) 0%, transparent 60%),

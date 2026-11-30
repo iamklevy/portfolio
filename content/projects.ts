@@ -20,6 +20,7 @@ export type Project = {
   repo?: string;
   live?: string;
   demo?: { label: string; href: string };
+  previewDelayMs?: number;
   image?: string;
   featured?: boolean;
   /** Hue (0–360) used to tint the generated cover art. */
@@ -49,6 +50,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "next-intl", "Resend"],
     repo: gh("Media-Print"),
     live: "https://mediaprint-eg.com/",
+    previewDelayMs: 1500,
     image: "/shots/media-print.png",
     featured: true,
     hue: 24,

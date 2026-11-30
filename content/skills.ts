@@ -16,9 +16,3 @@ export const skillGroups = [
     items: ["Raspberry Pi", "ESP32", "Arduino", "ATmega32", "Yocto", "Linux", "libpcap", "Sockets"],
   },
 ];
-
-/** Short list shown scrolling in the hero's stack tile. */
-export const marquee = [
-  "Next.js", "React", "TypeScript", "Python", "Tailwind", "Supabase", "C++", "Computer Vision",
-  "Node.js", "ESP32", "Raspberry Pi", "Linux", "MongoDB", "Java", "Yocto", "C",
-];
